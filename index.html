@@ -1,0 +1,394 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nka Taxi — Centre de Confidentialité et Support</title>
+    <style>
+        :root {
+            --primary: #f9a826;
+            --primary-dark: #e0921b;
+            --danger: #ef4444;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --bg-light: #f8f9fa;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-light);
+            line-height: 1.7;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Header Style Uber/Bolt */
+        header {
+            background: #ffffff;
+            border-bottom: 1px solid var(--border);
+            padding: 1.5rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-main);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            margin-left: 1.5rem;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--primary-dark);
+        }
+
+        /* Main Layout */
+        .hero {
+            background: linear-gradient(135deg, #fffaf0 0%, #f8f9fa 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin: 0 0 1rem 0;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .main-content {
+            max-width: 900px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .section-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            color: #1e293b;
+        }
+
+        .alert-box {
+            background-color: #fff7ed;
+            border-left: 4px solid var(--primary);
+            padding: 1rem 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1.5rem 0;
+            font-weight: 500;
+        }
+
+        /* Formulaires */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        input[type="text"], input[type="tel"], input[type="email"], textarea {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            background-color: #fafafa;
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background-color: #ffffff;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .checkbox-group input {
+            margin-top: 0.25rem;
+        }
+
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+            color: #ffffff;
+        }
+
+        .btn-danger:hover {
+            background-color: #dc2626;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border);
+            background: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">🚕 Nka Taxi</a>
+            <nav>
+                <a href="#privacy">Confidentialité</a>
+                <a href="#delete-account">Suppression</a>
+                <a href="#support">Support</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="hero">
+        <h1>Espace Juridique & Support client</h1>
+        <p>Retrouvez nos engagements sur la protection de vos données privées et gérez votre compte utilisateur Nka Taxi.</p>
+    </div>
+
+    <div class="main-content">
+
+        <section id="privacy" class="section-card">
+            <h2>🔒 Politique de Confidentialité</h2>
+            <p><em>Dernière mise à jour : 24 mai 2026</em></p>
+            <p>Chez <strong>Nka Taxi</strong>, la protection de votre vie privée est notre priorité absolue. Cette politique détaille en toute transparence la collecte, l'utilisation et le traitement des données des passagers et des chauffeurs utilisant notre application.</p>
+
+            <h3>1.1 Collecte des Données</h3>
+            <p>Lors de votre inscription et de l'utilisation de nos services, nous collectons les données suivantes : Nom, prénom, adresse e-mail, numéro de téléphone, informations de profil (photo facultative) et données de paiement de manière chiffrée.</p>
+
+            <h3>1.2 Utilisation Critique des Données de Géolocalisation (GPS)</h3>
+            <div class="alert-box">
+                🚨 <strong>Déclaration importante relative au GPS en arrière-plan :</strong><br>
+                Nka Taxi collecte et traite des données de localisation précises (coordonnées GPS) <strong>même lorsque l'application est fermée ou s'exécute en arrière-plan</strong> sur votre appareil.
+            </div>
+            <p>Ces données géographiques sont collectées impérativement pour :</p>
+            <ul>
+                <li>Permettre aux chauffeurs à proximité de localiser précisément votre point d'embarquement.</li>
+                <li>Suivre le déroulement du trajet en temps réel afin d'assurer votre sécurité et de calculer le tarif exact de la course.</li>
+                <li>Permettre le partage du statut du trajet avec vos proches en cas d'urgence.</li>
+            </ul>
+            <p>Ces données de localisation sont indispensables au bon fonctionnement du service de transport urbain proposé par l’application et ne sont en aucun cas vendues à des régies publicitaires tierces.</p>
+
+            <h3>1.3 Partage et Sécurité des Données</h3>
+            <p>Vos données de contact et de localisation ne sont partagées qu'avec le chauffeur assigné à votre trajet pour la stricte exécution de la course. Toutes les données transmises entre l'application et nos serveurs sont cryptées via le protocole sécurisé HTTPS (SSL/TLS).</p>
+        </section>
+
+
+        <section id="delete-account" class="section-card">
+            <h2>🗑️ Suppression de Compte et de Données</h2>
+            <p>Conformément aux exigences strictes de Google Play relatives aux données des utilisateurs, vous disposez du droit de demander la suppression intégrale de votre compte Nka Taxi et de toutes les données associées depuis cette plateforme externe.</p>
+            
+            <div class="alert-box" style="background-color: #fef2f2; border-left-color: var(--danger);">
+                ⚠️ <strong>Attention :</strong> Cette action est irréversible. L'effacement supprimera votre profil, votre historique de trajets, vos factures et les notes attribuées.
+            </div>
+
+            <form id="deleteForm" onsubmit="handleDeleteAccount(event)">
+                <div class="form-group">
+                    <label for="del-phone">Numéro de téléphone lié au compte Nka Taxi :</label>
+                    <input type="tel" id="del-phone" placeholder="Ex: +223 00 00 00 00" required>
+                </div>
+                <div class="form-group">
+                    <label for="del-reason">Raison de la suppression (Facultatif) :</label>
+                    <textarea id="del-reason" rows="3" placeholder="Aidez-nous à nous améliorer..."></textarea>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="confirm-del" required>
+                    <label for="confirm-del">Je confirme que je souhaite supprimer définitivement mon compte et l'intégralité de mes données personnelles associées sous 48 heures ouvrées.</label>
+                </div>
+                <div style="margin-top: 1.5rem;">
+                    <button type="submit" class="btn btn-danger">Supprimer définitivement mon compte</button>
+                </div>
+            </form>
+        </section>
+
+
+        <!-- 3. MOYEN DE CONTACT / SUPPORT CLIENT -->
+        <section id="support" class="section-card">
+            <h2>🛠️ Centre de Support et Assistance</h2>
+            <p>Vous rencontrez un problème avec un trajet, une facturation, ou vous avez des questions sur l'utilisation de l'application Nka Taxi ? Notre équipe technique vous répond sous 24h.</p>
+
+            <form id="supportForm" onsubmit="handleSupportTicket(event)">
+                <div class="form-group">
+                    <label for="sup-name">Nom complet :</label>
+                    <input type="text" id="sup-name" placeholder="Votre nom" required>
+                </div>
+                <!-- CHANGEMENT ICI : Type tel au lieu de email -->
+                <div class="form-group">
+                    <label for="sup-phone">Numéro de téléphone :</label>
+                    <input type="tel" id="sup-phone" placeholder="Ex: +223 XXXXXXXX" required>
+                </div>
+                <div class="form-group">
+                    <label for="sup-msg">Détail de votre demande ou problème :</label>
+                    <textarea id="sup-msg" rows="5" placeholder="Décrivez votre problème avec le plus de détails possible (ex: numéro de course, date...)" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Envoyer ma demande au support</button>
+            </form>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Nka Taxi. Tous droits réservés.</p>
+        <p style="font-size: 0.8rem; margin-top: 0.5rem; color: #94a3b8;">Ce site est conforme aux règles de protection des données utilisateurs de Google Play Store Android.</p>
+    </footer>
+
+    <script>
+    // index.html (Dans la balise <script> tout en bas)
+
+    // L'URL de base configurée pour taper directement dans vos routes user de Railway
+    const API_BASE_URL = "https://nkataxibackend-production.up.railway.app/user";
+
+    // 1. GESTION DE LA SUPPRESSION DE COMPTE
+    async function handleDeleteAccount(event) {
+        event.preventDefault();
+        
+        const phone = document.getElementById('del-phone').value;
+        const reason = document.getElementById('del-reason').value;
+        const submitBtn = event.target.querySelector('button');
+
+        // Changement d'état visuel du bouton
+        submitBtn.disabled = true;
+        submitBtn.innerText = "Traitement en cours...";
+
+        try {
+            const response = await fetch(`${API_BASE_URL}/account/delete-request`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ phone: phone, reason: reason })
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                alert("Votre demande de suppression a été transmise avec succès à l'équipe Nka Taxi. Vos données seront effacées sous 48h.");
+                document.getElementById('deleteForm').reset();
+            } else {
+                alert(`Erreur : ${data.error || 'Impossible de traiter la demande.'}`);
+            }
+        } catch (error) {
+            console.error("Erreur de connexion au serveur:", error);
+            alert("Erreur réseau. Impossible de joindre le serveur de Nka Taxi. Veuillez réessayer plus tard.");
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.innerText = "Supprimer définitivement mon compte";
+        }
+    }
+
+        async function handleSupportTicket(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('sup-name').value;
+            const phone = document.getElementById('sup-phone').value; // Récupération du téléphone
+            const message = document.getElementById('sup-msg').value;
+            const submitBtn = event.target.querySelector('button');
+
+            submitBtn.disabled = true;
+            submitBtn.innerText = "Envoi en cours...";
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/support/ticket`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name: name, phone: phone, message: message }) // Envoi au backend
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    alert("Votre message a bien été envoyé. Notre équipe d'assistance examinera votre demande.");
+                    document.getElementById('supportForm').reset();
+                } else {
+                    alert(`Erreur : ${data.error || 'Une erreur est survenue.'}`);
+                }
+            } catch (error) {
+                console.error("Erreur réseau:", error);
+                alert("Erreur réseau lors de l'envoi du ticket.");
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = "Envoyer ma demande au support";
+            }
+        }
+    </script>
+</body>
+</html>
